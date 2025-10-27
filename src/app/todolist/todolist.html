@@ -1,0 +1,102 @@
+<div class="container">
+  <h1>To-Do List</h1>
+  <form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
+    <div class="mb-3">
+      <label for="exampleInputEmail1" class="form-label">Task To Complete</label>
+      <input
+        ngModel
+        name="newTask"
+        type="text"
+        placeholder="enter your task here"
+        class="form-control"
+        id="exampleInputEmail1"
+        aria-describedby="task"
+        required
+      />
+      @if (myForm.invalid && myForm.dirty) {
+      <div id="errorMessage" class="form-text">Required Field.</div>
+      }
+      <!-- <div *ngIf="myForm.invalid && myForm.dirty" id="errorMessage" class="form-text">
+        Required Field.
+      </div> -->
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="myForm.invalid">Submit</button>
+  </form>
+  <hr />
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Task</th>
+        <th scope="col">Completed</th>
+        <th scope="col">Edit</th>
+        <th scope="col">Save</th>
+        <th scope="col">Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of taskArray; track item; let idx = $index) {
+      <tr>
+        <td>
+          <input
+            type="text"
+            class="form-control"
+            value="{{ item.taskName }}"
+            aria-describedby="task"
+            [readonly]="item.isReadOnly"
+            [ngClass]="{
+              edit: !item.isReadOnly,
+              noedit: item.isReadOnly,
+              crossed: item.isCompleted
+            }"
+          />
+        </td>
+        <td>
+          <input
+            #taskinput
+            type="checkbox"
+            [checked]="item.isCompleted"
+            (change)="onCheck(idx)"
+            class="form-check-input"
+            id="checkbox"
+          />
+        </td>
+        <td>
+          <button
+            class="btn btn-warning btn-sm action"
+            (click)="onEdit(idx)"
+            [disabled]="!item.isReadOnly"
+          >
+            Edit
+          </button>
+        </td>
+        <td>
+          <button
+            class="btn btn-info btn-sm action"
+            (click)="onSave(idx, taskinput.value)"
+            [disabled]="item.isReadOnly"
+          >
+            Save
+          </button>
+        </td>
+        <td>
+          <button class="btn btn-danger btn-sm action" (click)="onDelete(idx)">Delete</button>
+        </td>
+      </tr>
+      } @empty{
+      <p>There are no tasks</p>
+      }
+      <!-- <tr *ngFor="let item of taskArray">
+        <td>{{ item.taskName }}</td>
+        <td><input type="checkbox" class="form-check-input" id="checkbox" /></td>
+        <td><button class="btn btn-warning btn-sm action">Edit</button></td>
+        <td><button class="btn btn-info btn-sm action">Save</button></td>
+        <td><button class="btn btn-danger btn-sm action">Delete</button></td>
+      </tr> -->
+    </tbody>
+  </table>
+  <p>
+    Task Count :<strong> {{ count() }}</strong>
+  </p>
+</div>
