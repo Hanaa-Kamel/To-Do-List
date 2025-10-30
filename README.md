@@ -1,59 +1,27 @@
-# Todo
+🎯 Simple Angular To-Do List App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
+This is a clean, modern To-Do List built with the latest Angular features. It's fully functional for managing your daily tasks.
 
-## Development server
+✨ Key Features
 
-To start a local development server, run:
+- Add Tasks: Easily add new tasks via a template-driven form.
 
-```bash
-ng serve
-```
+- Edit & Save: Toggle a task's text between read-only and editable modes.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Mark as Complete: Checkbox functionality to mark tasks as done (uses CSS to strike out completed tasks).
 
-## Code scaffolding
+- Delete: Simple removal of tasks from the list.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Task Count: Dynamically tracks and displays the total number of tasks using Angular Signals.
 
-```bash
-ng generate component component-name
-```
+🛠️ Tech Stack (Modern Angular)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+This project uses the latest and most efficient features of Angular:
 
-```bash
-ng generate --help
-```
+- Framework: Angular (Modern features for performance and better readability).
 
-## Building
+- State Management: Uses Signals (signal()) for highly performant and reactive state handling (Task Count).
 
-To build the project run:
+- Control Flow: Employs the new built-in syntax @for and @if (replacing *ngFor and *ngIf).
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Used: TypeScript, HTML/CSS (with Bootstrap for styling).
